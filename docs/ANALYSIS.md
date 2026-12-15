@@ -220,17 +220,17 @@ Status: **Agreed** = decided, **Proposed** = recommended, waiting for your yes. 
 | D-01 | 2026-12-10 | The site looks and behaves exactly like the designs (section 0) | It is an interactive shop; the design is the spec | Agreed | 8-17, every page PR |
 | D-02 | 2026-12-10 | One repo with `frontend/`, `backend/`, `shared/` folders | One developer, shared types, one PR per feature | Agreed | 1 |
 | D-03 | 2026-12-10 | pnpm workspaces | Simple monorepo tooling | Proposed | 1 |
-| D-04 | 2026-12-10 | Next.js (App Router) + React + TypeScript | Your chosen stack | Agreed | 2 |
-| D-05 | 2026-12-10 | Node.js + Express + TypeScript backend | Your chosen stack | Agreed | 3 |
-| D-06 | 2026-12-10 | PostgreSQL with Prisma | Your chosen DB; Prisma for easy migrations and types | Agreed (DB), Proposed (Prisma) | 4, 5 |
-| D-07 | 2026-12-10 | Tailwind CSS for styling; glass and sweep effects as small custom classes | Your choice; must not change the look (D-01) | Agreed | 2, 8 |
+| D-04 | 2026-12-10 | Next.js (App Router) + React + TypeScript | Your chosen stack | Agreed | 3 |
+| D-05 | 2026-12-10 | Node.js + Express + TypeScript backend | Your chosen stack | Agreed | 4 |
+| D-06 | 2026-12-10 | PostgreSQL with Prisma | Your chosen DB; Prisma for easy migrations and types | Agreed (DB), Proposed (Prisma) | 5, 6 |
+| D-07 | 2026-12-10 | Tailwind CSS for styling; glass and sweep effects as small custom classes | Your choice; must not change the look (D-01) | Agreed | 3, 8 |
 | D-08 | 2026-12-10 | shadcn/ui only for admin pages; shop panels ported from the design | Shop panels are already designed (D-01) | Agreed | 25 |
 | D-09 | 2026-12-10 | next-themes for light/dark | No flash, replaces the design's 3-way storage | Proposed | 8 |
-| D-10 | 2026-12-10 | Zustand is the one state library; rail physics stays in `useRef` | One pattern; 60 fps motion must not re-render | Agreed | 2, 13 |
-| D-11 | 2026-12-10 | Axios API client: every endpoint goes through `frontend/lib/api.ts` | One place to change routes and handle errors | Agreed | 2, and every API PR |
-| D-12 | 2026-12-10 | react-hook-form + zod for forms; zod schemas shared with the backend | Same rules on both sides | Proposed | 6, 16 |
-| D-13 | 2026-12-11 | One error format everywhere (section 5) | Frontend handles every error the same way | Agreed | 2, 3, 6 |
-| D-14 | 2026-12-10 | Photos: MinIO locally, Cloudflare R2 in production, `sharp` for sizes | S3-compatible, no download fees | Proposed | 4, 22, 23 |
+| D-10 | 2026-12-10 | Zustand is the one state library; rail physics stays in `useRef` | One pattern; 60 fps motion must not re-render | Agreed | 3, 13 |
+| D-11 | 2026-12-10 | Axios API client: every endpoint goes through `frontend/lib/api.ts` | One place to change routes and handle errors | Agreed | 3, and every API PR |
+| D-12 | 2026-12-10 | react-hook-form + zod for forms; zod schemas shared with the backend | Same rules on both sides | Proposed | 2, 16 |
+| D-13 | 2026-12-11 | One error format everywhere (section 5) | Frontend handles every error the same way | Agreed | 2, 3, 4 |
+| D-14 | 2026-12-10 | Photos: MinIO locally, Cloudflare R2 in production, `sharp` for sizes | S3-compatible, no download fees | Proposed | 5, 22, 23 |
 | D-15 | 2026-12-10 | Auth with session cookies; admin first, customers later | Simple and secure | Proposed | 25, 33 |
 | D-16 | 2026-12-10 | At launch: WhatsApp + M-Pesa Till; Daraja STK push later | Matches how the shop works today | Proposed (see Q-03) | 35 |
 | D-17 | 2026-12-10 | Personal project: commits as Sarah Wanjiru with personal email (repo-local git config); code repo `SarahWanjiru/vexa`; designs in their own private repo | Keep work and personal separate | Agreed | 1 |
@@ -238,8 +238,10 @@ Status: **Agreed** = decided, **Proposed** = recommended, waiting for your yes. 
 | D-19 | 2026-12-11 | Docs use plain characters only (no em dashes or special symbols) | Your preference | Agreed | docs |
 | D-20 | 2026-12-14 | Node.js 24 (`.nvmrc`), pnpm 11.8.0 pinned in `package.json`; TypeScript pinned to `~6.0` | Current Next.js needs Node 20+; typescript-eslint supports TypeScript up to 6.0 only (not 7) | Agreed | 1 |
 | D-21 | 2026-12-14 | Prettier formats code only, not markdown | Table padding in the docs made very long lines and noisy diffs | Agreed | 1 |
-| D-22 | 2026-12-14 | Database design lives in `docs/ERD.md` (Mermaid); the Prisma schema must match it, and both change in the same PR | One place to see the whole database | Agreed | 5, 18, 25, 29, 31, 34, 35 |
-| D-23 | 2026-12-14 | Table rules: plural snake_case names, uuid ids, slugs for URLs, money as whole KES `int`, UTC `timestamptz`, phones as `+2547...`, prices copied into orders and bookings | Safe, traceable data (see ERD.md, Rules) | Proposed | 5 and every schema PR |
+| D-22 | 2026-12-14 | Database design lives in `docs/ERD.md` (Mermaid); the Prisma schema must match it, and both change in the same PR | One place to see the whole database | Agreed | 6, 18, 25, 29, 31, 34, 35 |
+| D-23 | 2026-12-14 | Table rules: plural snake_case names, uuid ids, slugs for URLs, money as whole KES `int`, UTC `timestamptz`, phones as `+2547...`, prices copied into orders and bookings | Safe, traceable data (see ERD.md, Rules) | Proposed | 6 and every schema PR |
+| D-24 | 2026-12-15 | Build `shared/` as PR 2, before the frontend and backend; it compiles to `dist/` so Next.js and Node can both import it | Frontend and backend use the error format and rules from day one | Agreed | 2 |
+| D-25 | 2026-12-15 | Branch names are `<type>/<short-name>` (`feature/`, `fix/`, `chore/`, `docs/`), e.g. `feature/shared-package`; replaces the `pr-01-...` style in R-05 | Your preference | Agreed | all |
 
 ---
 
@@ -247,15 +249,15 @@ Status: **Agreed** = decided, **Proposed** = recommended, waiting for your yes. 
 
 Found after the first plan. Status: **Planned** = has a PR, **Open** = needs a decision first.
 
-### Settle now (shape PR 1 to PR 3)
+### Settle now (shape PR 1 to PR 4)
 
 | ID | What | Approach | Status | PRs |
 | --- | --- | --- | --- | --- |
-| R-01 | Testing | Vitest for logic, Supertest for API routes, **Playwright** for clicking through pages and screenshot comparison against the design pages (automates D-01) | Planned | 2, 3, 7, 17 |
+| R-01 | Testing | Vitest for logic, Supertest for API routes, **Playwright** for clicking through pages and screenshot comparison against the design pages (automates D-01) | Planned | 2, 3, 4, 7, 17 |
 | R-02 | A link per product | Each item gets its own URL (e.g. `/female-wear/satin-slip-dress`) that opens the rail on it, with a preview image when shared on WhatsApp/Instagram | Planned | 11, 12, 21 |
-| R-03 | Time zone | Store times in UTC, always show Nairobi time (`Africa/Nairobi`) | Planned | 6, 18, 28 |
-| R-04 | Phone numbers | Accept `07...`, `+254...`, `7...`; store as `+2547...` (needed for WhatsApp and SMS); one zod rule in `shared/` | Planned | 6, 16, 29 |
-| R-05 | PR workflow | Branch names `pr-01-scaffold`, one commit style, PR template with the design-match checkbox and the IDs it delivers | Planned | 1 |
+| R-03 | Time zone | Store times in UTC, always show Nairobi time (`Africa/Nairobi`) | Planned | 2, 18, 28 |
+| R-04 | Phone numbers | Accept `07...`, `+254...`, `7...`; store as `+2547...` (needed for WhatsApp and SMS); one zod rule in `shared/` | Planned | 2, 16, 29 |
+| R-05 | PR workflow | Branch names `feature/shared-package` (type folder + short name), one commit style, PR template with the design-match checkbox and the IDs it delivers | Planned | 1 |
 
 ### Backend phases
 
@@ -264,8 +266,8 @@ Found after the first plan. Status: **Planned** = has a PR, **Open** = needs a d
 | R-06 | Stock per size / shade | Stock count per option value, not only "sold out" per product | Planned | 18, 26 |
 | R-07 | Mary gets notified | SMS (e.g. Africa's Talking) or email when an order or booking is saved, not only the WhatsApp handoff | Open (which channel?) | 29, 31 |
 | R-08 | Site updates after admin edits | Next.js on-demand revalidation when Mary saves a change | Planned | 26, 27 |
-| R-09 | Security basics | Helmet headers, CSRF protection for cookies, argon2 passwords, login rate limits, upload checks | Planned | 3, 23, 25 |
-| R-10 | Logging | `pino` logger with request ids | Planned | 3 |
+| R-09 | Security basics | Helmet headers, CSRF protection for cookies, argon2 passwords, login rate limits, upload checks | Planned | 4, 23, 25 |
+| R-10 | Logging | `pino` logger with request ids | Planned | 4 |
 
 ### Before launch
 

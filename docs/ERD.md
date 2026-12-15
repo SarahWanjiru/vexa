@@ -325,7 +325,7 @@ Rules that the code (not only the diagram) must enforce:
 
 | PR | Tables | IDs |
 | --- | --- | --- |
-| PR 5 | `departments`, `categories`, `products`, `options`, `option_values`, `variants`, `variant_option_values`, `product_images` | D-06, D-22, D-23 |
+| PR 6 | `departments`, `categories`, `products`, `options`, `option_values`, `variants`, `variant_option_values`, `product_images` | D-06, D-22, D-23 |
 | PR 18 | `size_guides`, `size_guide_rows`, `opening_hours`, `closed_dates`, `delivery_zones`, `settings` | R-03, R-06 |
 | PR 23 | fills `product_images.storage_key`, `width`, `height` from uploads | D-14 |
 | PR 25 | `users`, `sessions` | D-15, R-09 |

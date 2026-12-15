@@ -7,3 +7,6 @@ coverage
 
 # docs: keep tables hand-written (padding makes noisy diffs)
 *.md
+
+# written by the ERD Editor extension
+*.erd.json

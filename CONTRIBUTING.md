@@ -5,8 +5,10 @@ How each change goes from the roadmap to `main`. IDs (`D-xx`, `R-xx`, `W-xx`, `Q
 ## One PR per roadmap box
 
 1. Pick the next unticked PR in [docs/ROADMAP.md](docs/ROADMAP.md).
-2. Create a branch from `main` named after it: `pr-<number>-<short-name>`, with two digits.
-   Examples: `pr-01-scaffold`, `pr-02-nextjs`, `pr-12-jerseys-page`.
+2. Create a branch from `main`: `<type>/<short-name>`, lowercase words joined by hyphens.
+   Types: `feature/` (new behaviour), `fix/` (bug fix), `chore/` (tooling, config), `docs/` (docs only).
+   Examples: `feature/shared-package`, `feature/nextjs-app`, `fix/double-booking`, `docs/erd`.
+   The roadmap PR number and IDs go in the PR description, not the branch name.
 3. Make the change. Keep the PR to what its roadmap box says.
 4. Open the PR and fill in the template, including the `Covers:` IDs.
 5. When it is merged, tick the box in `docs/ROADMAP.md`.

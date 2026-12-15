@@ -15,7 +15,7 @@ The site is a port of the static design prototype and must look and behave exact
 
 - Node.js 24 (`nvm use` reads `.nvmrc`)
 - pnpm 11 (the version is pinned in `package.json`)
-- Docker, for PostgreSQL and photo storage (from PR 4)
+- Docker, for PostgreSQL and photo storage (from PR 5)
 
 ## Getting started
 
@@ -40,4 +40,4 @@ pnpm dev
 
 ## How we work
 
-See [CONTRIBUTING.md](CONTRIBUTING.md): one PR per roadmap box, branch names like `pr-01-scaffold`, and the IDs each PR covers.
+See [CONTRIBUTING.md](CONTRIBUTING.md): one PR per roadmap box, branch names like `feature/shared-package`, and the IDs each PR covers.
