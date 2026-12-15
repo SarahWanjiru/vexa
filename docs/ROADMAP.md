@@ -4,18 +4,18 @@ One box = one PR. Tick it when merged. Each PR should leave the app running.
 
 **Phase 1 rule:** a page PR is only ticked when it matches its design page in `../vexa-prototype/` side by side (light + dark, phone + desktop), including every interaction.
 
-**Tracing:** `Covers:` lists the IDs each PR delivers. `D-xx` decisions, `R-xx` requirements, `W-xx` porting risks and `Q-xx` questions are all in [ANALYSIS.md](./ANALYSIS.md). Put the same IDs in the PR description and the branch name (`pr-01-scaffold`) so any commit can be traced back.
+**Tracing:** `Covers:` lists the IDs each PR delivers. `D-xx` decisions, `R-xx` requirements, `W-xx` porting risks and `Q-xx` questions are all in [ANALYSIS.md](./ANALYSIS.md). Put the same IDs in the PR description and the commit body so any commit can be traced back.
 
 ---
 
 ## Phase 0: Foundation
 
-- [ ] **PR 1: Repo scaffold.** `git init`, pnpm workspaces (`frontend/`, `backend/`, `shared/`), root `tsconfig.base.json`, ESLint + Prettier, `.editorconfig`, `.gitignore`, `.nvmrc`, root README with how to run, PR template (design-match checkbox + IDs covered), branch and commit conventions. Covers: D-02, D-03, D-17, D-18, D-20, D-21, R-05.
-- [ ] **PR 2: Next.js app.** `frontend/` with App Router + TypeScript + Tailwind, Zustand + Axios installed, `lib/api.ts` client with `api.health()` and the error interceptor (`ApiError`), `error.tsx` + `not-found.tsx`, one placeholder page that shows the API status, Vitest set up, `pnpm dev` runs it. Covers: D-04, D-07, D-10, D-11, D-13, R-01.
-- [ ] **PR 3: Express API.** `backend/` with TypeScript, `GET /health`, env config checked with zod, error format from ANALYSIS section 5 (`AppError`, `validate()` middleware, one error middleware, 404 catch-all), CORS for the web app, Helmet headers, `pino` request logging, Supertest set up with a `/health` test. Covers: D-05, D-13, R-01, R-09, R-10.
-- [ ] **PR 4: Local services.** `docker-compose.yml` with Postgres + MinIO, `.env.example` for frontend and backend. Covers: D-06, D-14.
-- [ ] **PR 5: Database.** Prisma in `backend/`, first schema (departments, categories, products, options, images), first migration, `GET /health` checks DB. Tables as in [ERD.md](./ERD.md) section 1. Covers: D-06, D-22, D-23.
-- [ ] **PR 6: Shared package.** `shared/` with types + zod schemas + `errors.ts` (`ApiErrorBody`, error codes), plus shared rules for Kenyan phone numbers and Nairobi time, imported by frontend and backend. Covers: D-12, D-13, R-03, R-04.
+- [x] **PR 1: Repo scaffold.** `git init`, pnpm workspaces (`frontend/`, `backend/`, `shared/`), root `tsconfig.base.json`, ESLint + Prettier, `.editorconfig`, `.gitignore`, `.nvmrc`, root README with how to run, PR template (design-match checkbox + IDs covered), branch and commit conventions. Covers: D-02, D-03, D-17, D-18, D-20, D-21, R-05.
+- [ ] **PR 2: Shared package.** `shared/` with types + zod schemas + `errors.ts` (`ApiErrorBody`, error codes), plus shared rules for Kenyan phone numbers and Nairobi time, imported by frontend and backend. Vitest set up. Covers: D-12, D-13, R-01, R-03, R-04.
+- [ ] **PR 3: Next.js app.** `frontend/` with App Router + TypeScript + Tailwind, Zustand + Axios installed, `lib/api.ts` client with `api.health()` and the error interceptor (`ApiError`), `error.tsx` + `not-found.tsx`, one placeholder page that shows the API status, Vitest set up, `pnpm dev` runs it. Covers: D-04, D-07, D-10, D-11, D-13, R-01.
+- [ ] **PR 4: Express API.** `backend/` with TypeScript, `GET /health`, env config checked with zod, error format from ANALYSIS section 5 (`AppError`, `validate()` middleware, one error middleware, 404 catch-all), CORS for the web app, Helmet headers, `pino` request logging, Supertest set up with a `/health` test. Covers: D-05, D-13, R-01, R-09, R-10.
+- [ ] **PR 5: Local services.** `docker-compose.yml` with Postgres + MinIO, `.env.example` for frontend and backend. Covers: D-06, D-14.
+- [ ] **PR 6: Database.** Prisma in `backend/`, first schema (departments, categories, products, options, images), first migration, `GET /health` checks DB. Tables as in [ERD.md](./ERD.md) section 1. Covers: D-06, D-22, D-23.
 - [ ] **PR 7: CI.** GitHub Actions: install, lint, typecheck, test, build on every PR. Covers: R-01.
 
 ## Phase 1: Port the design to Next.js (static data first)
