@@ -24,7 +24,7 @@ How we keep to it:
 VEXA is Mary's shop in Nairobi with four departments. Every page is a "virtual fitting room": a painted loft in the background, a model or a glass plinth in the middle, and a glass rail of cards you drag to "try on" items.
 
 | Page | File | What stands in the middle | Main action | Data block |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Jerseys | `index.html` | Mannequin; jersey swaps in with a sweep of light | Add to bag | `JERSEYS` (10 items) |
 | Female wear | `female-wear.html` | Model drawn with **WebGL**; garment recoloured live (garments are green in the photos) | Add to bag (with colour + size) | `PIECES` (18), `COLOURS` (6) |
 | Cosmetics | `cosmetics.html` | Product on a glass plinth; shelves (Perfume, Body, Skincare, Makeup) + "See all" | Add to bag (size in ml/g or shade) | `PRODUCTS` (15), `SHELVES` |
@@ -33,7 +33,7 @@ VEXA is Mary's shop in Nairobi with four departments. Every page is a "virtual f
 ### Shared modules (`shared/`)
 
 | Module | Job | In the real build becomes |
-|---|---|---|
+| --- | --- | --- |
 | `shell.js/.css` | Top bar, footer, sign-in panel (not wired), bag, help panel, light/dark, `SHOP` details | Root layout + `<Header>`, `<Footer>`, `<HelpPanel>`, `<Bag>`, `<SignIn>`, theme provider; `SHOP` moves to the DB `settings` table |
 | `fitting.js/.css` | Menu, rail physics, cards, product bar, sizes, size guide, search, add to bag. Clean config API (`VEXA.fittingRoom({...})`) | `<FittingRoom>` client component, with a `stage` prop per department |
 | `room.js` | Painted room on a `<canvas>`, day/night palettes | `<Room>` client component |
@@ -100,7 +100,7 @@ vexa-design/
 ## 3. Stack decisions (recommended defaults)
 
 | Area | Choice | Reason |
-|---|---|---|
+| --- | --- | --- |
 | Package manager | **pnpm** workspaces | Fast, strict, best monorepo support. (npm workspaces also fine.) |
 | Frontend | Next.js (App Router), TypeScript | As requested. Pages are server-rendered for SEO; the fitting room parts are client components. |
 | Styling | **Tailwind CSS** | Design colours, fonts and radii go into the Tailwind theme as CSS variables (light + dark). The few hand-tuned effects (glass blur, light sweep, beam gradient) stay as small custom classes in `globals.css`, since they are awkward to express as utilities. |
@@ -122,22 +122,15 @@ vexa-design/
 
 ---
 
-## 4. Data model (first draft)
+## 4. Data model
 
-- **department**: jerseys, female-wear, cosmetics, nail-spa
-- **category** (the "shelves"): belongs to a department (Perfume, Body, French, Gel...)
-- **product**: name, slug, price (KES, integer), description/tag, department, category, sold_out, sort_order, active
-- **product_option**: label (Size / Shade / Volume) + values (S to XL, 30/50/100 ml, Ruby/Berry...), optional colour hex per value
-- **product_image**: product, role (`stage` / `card` / `tile`), optional variant (shape or colour), storage key, width, height
-- **colour** (female wear recolour palette)
-- **size_guide**: per department, columns and rows
-- **nail_design**: extends product with duration (minutes) and default shape; **nail_shape**
-- **opening_hours** + **closed_dates** (public holidays)
-- **booking**: design, shape, start time, end time, customer name, phone, status (requested / confirmed / cancelled), deposit paid
-- **user**: customer or admin, name, phone, email, password hash / Google id
-- **order** + **order_item**: snapshot of name, option, price, qty; status; delivery zone
-- **delivery_zone**: CBD / rest of Nairobi / outside Nairobi, price
-- **settings**: shop details and help text (what `SHOP` holds today), so Mary can edit them without a deploy
+The full database design is in **[ERD.md](./ERD.md)**: diagrams, every column, the rules each table follows, and which PR builds which table (D-22, D-23).
+
+In short:
+
+- **Catalogue:** departments, categories (shelves and jersey clubs), products, options (Size, Shade, Colour, Shape), option values, variants (one per size or shade, each with its own stock, R-06), product images (a photo per shape or colour is possible, Q-06), size guides.
+- **Shop settings:** opening hours, closed dates, delivery zones, settings (what `SHOP` holds in the design).
+- **People and sales:** users, sessions, carts, orders and order items (prices copied at the time of sale), bookings, payments (M-Pesa), notifications to Mary (R-07).
 
 ---
 
@@ -165,7 +158,7 @@ Every error the backend sends has the same shape, so the frontend handles all of
 ### Codes and status
 
 | Code | HTTP | When |
-|---|---|---|
+| --- | --- | --- |
 | `VALIDATION_ERROR` | 400 | Input failed the zod schema (fills `fields`) |
 | `UNAUTHENTICATED` | 401 | Not signed in |
 | `FORBIDDEN` | 403 | Signed in but not allowed (e.g. not admin) |
@@ -223,7 +216,7 @@ Every error the backend sends has the same shape, so the frontend handles all of
 Status: **Agreed** = decided, **Proposed** = recommended, waiting for your yes. Never delete a row; replace it.
 
 | ID | Date | Decision | Why | Status | PRs |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | D-01 | 2026-12-10 | The site looks and behaves exactly like the designs (section 0) | It is an interactive shop; the design is the spec | Agreed | 8-17, every page PR |
 | D-02 | 2026-12-10 | One repo with `frontend/`, `backend/`, `shared/` folders | One developer, shared types, one PR per feature | Agreed | 1 |
 | D-03 | 2026-12-10 | pnpm workspaces | Simple monorepo tooling | Proposed | 1 |
@@ -243,6 +236,10 @@ Status: **Agreed** = decided, **Proposed** = recommended, waiting for your yes. 
 | D-17 | 2026-12-10 | Personal project: commits as Sarah Wanjiru with personal email (repo-local git config); code repo `SarahWanjiru/vexa`; designs in their own private repo | Keep work and personal separate | Agreed | 1 |
 | D-18 | 2026-12-11 | You run all git and GitHub actions yourself | Your control over the repo | Agreed | all |
 | D-19 | 2026-12-11 | Docs use plain characters only (no em dashes or special symbols) | Your preference | Agreed | docs |
+| D-20 | 2026-12-14 | Node.js 24 (`.nvmrc`), pnpm 11.8.0 pinned in `package.json`; TypeScript pinned to `~6.0` | Current Next.js needs Node 20+; typescript-eslint supports TypeScript up to 6.0 only (not 7) | Agreed | 1 |
+| D-21 | 2026-12-14 | Prettier formats code only, not markdown | Table padding in the docs made very long lines and noisy diffs | Agreed | 1 |
+| D-22 | 2026-12-14 | Database design lives in `docs/ERD.md` (Mermaid); the Prisma schema must match it, and both change in the same PR | One place to see the whole database | Agreed | 5, 18, 25, 29, 31, 34, 35 |
+| D-23 | 2026-12-14 | Table rules: plural snake_case names, uuid ids, slugs for URLs, money as whole KES `int`, UTC `timestamptz`, phones as `+2547...`, prices copied into orders and bookings | Safe, traceable data (see ERD.md, Rules) | Proposed | 5 and every schema PR |
 
 ---
 
@@ -253,7 +250,7 @@ Found after the first plan. Status: **Planned** = has a PR, **Open** = needs a d
 ### Settle now (shape PR 1 to PR 3)
 
 | ID | What | Approach | Status | PRs |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | R-01 | Testing | Vitest for logic, Supertest for API routes, **Playwright** for clicking through pages and screenshot comparison against the design pages (automates D-01) | Planned | 2, 3, 7, 17 |
 | R-02 | A link per product | Each item gets its own URL (e.g. `/female-wear/satin-slip-dress`) that opens the rail on it, with a preview image when shared on WhatsApp/Instagram | Planned | 11, 12, 21 |
 | R-03 | Time zone | Store times in UTC, always show Nairobi time (`Africa/Nairobi`) | Planned | 6, 18, 28 |
@@ -263,7 +260,7 @@ Found after the first plan. Status: **Planned** = has a PR, **Open** = needs a d
 ### Backend phases
 
 | ID | What | Approach | Status | PRs |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | R-06 | Stock per size / shade | Stock count per option value, not only "sold out" per product | Planned | 18, 26 |
 | R-07 | Mary gets notified | SMS (e.g. Africa's Talking) or email when an order or booking is saved, not only the WhatsApp handoff | Open (which channel?) | 29, 31 |
 | R-08 | Site updates after admin edits | Next.js on-demand revalidation when Mary saves a change | Planned | 26, 27 |
@@ -273,7 +270,7 @@ Found after the first plan. Status: **Planned** = has a PR, **Open** = needs a d
 ### Before launch
 
 | ID | What | Approach | Status | PRs |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | R-11 | Phones and mobile data | Page weight budget, phone-sized images, WebGL fallback tested on a low-end Android | Planned | 14, 17, 37 |
 | R-12 | Kenya Data Protection Act 2019 | Privacy policy, collect only what is needed, a way to ask for deletion | Planned | 38 |
 | R-13 | Legal pages | Terms, privacy, returns (returns text exists in the help panel) | Planned | 38 |

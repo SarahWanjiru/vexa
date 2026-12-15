@@ -10,11 +10,11 @@ One box = one PR. Tick it when merged. Each PR should leave the app running.
 
 ## Phase 0: Foundation
 
-- [ ] **PR 1: Repo scaffold.** `git init`, pnpm workspaces (`frontend/`, `backend/`, `shared/`), root `tsconfig.base.json`, ESLint + Prettier, `.editorconfig`, `.gitignore`, `.nvmrc`, root README with how to run, PR template (design-match checkbox + IDs covered), branch and commit conventions. Covers: D-02, D-03, D-17, D-18, R-05.
+- [ ] **PR 1: Repo scaffold.** `git init`, pnpm workspaces (`frontend/`, `backend/`, `shared/`), root `tsconfig.base.json`, ESLint + Prettier, `.editorconfig`, `.gitignore`, `.nvmrc`, root README with how to run, PR template (design-match checkbox + IDs covered), branch and commit conventions. Covers: D-02, D-03, D-17, D-18, D-20, D-21, R-05.
 - [ ] **PR 2: Next.js app.** `frontend/` with App Router + TypeScript + Tailwind, Zustand + Axios installed, `lib/api.ts` client with `api.health()` and the error interceptor (`ApiError`), `error.tsx` + `not-found.tsx`, one placeholder page that shows the API status, Vitest set up, `pnpm dev` runs it. Covers: D-04, D-07, D-10, D-11, D-13, R-01.
 - [ ] **PR 3: Express API.** `backend/` with TypeScript, `GET /health`, env config checked with zod, error format from ANALYSIS section 5 (`AppError`, `validate()` middleware, one error middleware, 404 catch-all), CORS for the web app, Helmet headers, `pino` request logging, Supertest set up with a `/health` test. Covers: D-05, D-13, R-01, R-09, R-10.
 - [ ] **PR 4: Local services.** `docker-compose.yml` with Postgres + MinIO, `.env.example` for frontend and backend. Covers: D-06, D-14.
-- [ ] **PR 5: Database.** Prisma in `backend/`, first schema (departments, categories, products, options, images), first migration, `GET /health` checks DB. Covers: D-06.
+- [ ] **PR 5: Database.** Prisma in `backend/`, first schema (departments, categories, products, options, images), first migration, `GET /health` checks DB. Tables as in [ERD.md](./ERD.md) section 1. Covers: D-06, D-22, D-23.
 - [ ] **PR 6: Shared package.** `shared/` with types + zod schemas + `errors.ts` (`ApiErrorBody`, error codes), plus shared rules for Kenyan phone numbers and Nairobi time, imported by frontend and backend. Covers: D-12, D-13, R-03, R-04.
 - [ ] **PR 7: CI.** GitHub Actions: install, lint, typecheck, test, build on every PR. Covers: R-01.
 
@@ -33,7 +33,7 @@ One box = one PR. Tick it when merged. Each PR should leave the app running.
 
 ## Phase 2: Real data from the backend
 
-- [ ] **PR 18: Full schema.** Colours, size guides, nail designs/shapes, opening hours, settings, delivery zones, stock per size/shade, times stored in UTC. Covers: R-03, R-06, Q-06.
+- [ ] **PR 18: Full schema.** Colours, size guides, nail designs/shapes, opening hours, settings, delivery zones, stock per size/shade, times stored in UTC. Tables as in ERD.md section 2. Covers: D-22, R-03, R-06, Q-06.
 - [ ] **PR 19: Seed.** Load today's placeholder data (JERSEYS, PIECES, PRODUCTS, DESIGNS, SHOP) into the DB. Covers: D-06.
 - [ ] **PR 20: Catalogue API.** `GET /departments/:slug/products`, `GET /products/:slug`, `GET /settings`, all added to `lib/api.ts`. Covers: D-11.
 - [ ] **PR 21: Frontend reads the API.** Pages fetch on the server (with caching/revalidation); static data files removed; each product link gets its share preview (title, price, image). Covers: D-11, R-02.
@@ -46,26 +46,26 @@ One box = one PR. Tick it when merged. Each PR should leave the app running.
 
 ## Phase 4: Admin (Mary)
 
-- [ ] **PR 25: Admin auth.** shadcn/ui initialised for the admin. Login, session cookie, `admin` role, protected `/admin` routes on web and API, argon2 passwords, CSRF protection, login rate limit. Covers: D-08, D-15, R-09, Q-01.
+- [ ] **PR 25: Admin auth.** shadcn/ui initialised for the admin. Login, session cookie, `admin` role, protected `/admin` routes on web and API, argon2 passwords, CSRF protection, login rate limit. `users` and `sessions` tables. Covers: D-08, D-15, D-22, R-09, Q-01.
 - [ ] **PR 26: Products admin.** List, create, edit, stock per size, reorder, upload pictures; the shop pages refresh on save. Covers: D-08, R-06, R-08.
 - [ ] **PR 27: Shop settings admin.** Shop details, help text, delivery prices, opening hours; the shop pages refresh on save. Covers: D-08, R-08.
 
 ## Phase 5: Nail bookings
 
 - [ ] **PR 28: Availability API.** Free slots from opening hours, design duration and existing bookings, in Nairobi time. Covers: R-03.
-- [ ] **PR 29: Create booking.** Saved in DB (no double booking), Mary notified, then WhatsApp handoff. Covers: R-04, R-07, Q-09.
+- [ ] **PR 29: Create booking.** Saved in DB (no double booking), Mary notified, then WhatsApp handoff. `bookings` and `notifications` tables. Covers: D-22, R-04, R-07, Q-09.
 - [ ] **PR 30: Bookings admin.** Calendar/list, confirm, cancel, move. Covers: D-08.
 
 ## Phase 6: Orders and customer accounts
 
-- [ ] **PR 31: Orders saved.** The bag is sent to `POST /orders` (prices checked on the server), Mary notified, then handed off to WhatsApp with the order number. Covers: R-07, Q-02, Q-09.
+- [ ] **PR 31: Orders saved.** The bag is sent to `POST /orders` (prices checked on the server), Mary notified, then handed off to WhatsApp with the order number. `orders` and `order_items` tables. Covers: D-22, R-07, Q-02, Q-09.
 - [ ] **PR 32: Orders admin.** List, status (new, confirmed, paid, delivered). Covers: D-08.
 - [ ] **PR 33: Customer accounts.** Sign up / sign in, Google sign-in. Covers: D-15, Q-04.
-- [ ] **PR 34: Saved bag, sizes and order/booking history** for signed-in customers. Covers: D-10, D-15.
+- [ ] **PR 34: Saved bag, sizes and order/booking history** for signed-in customers. `carts` and `cart_items` tables. Covers: D-10, D-15, D-22.
 
 ## Phase 7: Payments (optional, decide first)
 
-- [ ] **PR 35: M-Pesa Daraja STK push** for orders and the KES 500 nail deposit, with callback handling. Covers: D-16, Q-03.
+- [ ] **PR 35: M-Pesa Daraja STK push** for orders and the KES 500 nail deposit, with callback handling. `payments` table. Covers: D-16, D-22, Q-03.
 
 ## Phase 8: Launch
 

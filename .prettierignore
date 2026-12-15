@@ -1,0 +1,9 @@
+node_modules
+pnpm-lock.yaml
+.next
+dist
+build
+coverage
+
+# docs: keep tables hand-written (padding makes noisy diffs)
+*.md
